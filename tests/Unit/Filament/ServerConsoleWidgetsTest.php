@@ -2,6 +2,7 @@
 
 use App\Filament\Server\Widgets\ServerConsole;
 use App\Filament\Server\Widgets\ServerCpuChart;
+use App\Filament\Server\Widgets\ServerDiskIoChart;
 use App\Filament\Server\Widgets\ServerMemoryChart;
 use App\Filament\Server\Widgets\ServerNetworkChart;
 use App\Filament\Server\Widgets\ServerOverview;
@@ -18,6 +19,7 @@ it('never polls any console widget', function (string $widget) {
     ServerCpuChart::class,
     ServerMemoryChart::class,
     ServerNetworkChart::class,
+    ServerDiskIoChart::class,
 ]);
 
 it('does not listen for stats over livewire', function () {
@@ -49,4 +51,5 @@ it('mounts the status-dependent charts with the page', function (string $widget)
     ServerCpuChart::class,
     ServerMemoryChart::class,
     ServerNetworkChart::class,
+    ServerDiskIoChart::class,
 ]);

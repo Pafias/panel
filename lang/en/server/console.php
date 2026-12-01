@@ -7,6 +7,10 @@ return [
     'command_blocked_title' => 'Can\'t send command when the server is Offline',
     'open_in_admin' => 'Open in Admin',
     'scroll_to_bottom' => 'Scroll to bottom',
+    'copy' => 'Copy console output',
+    'copied' => 'Console output copied to clipboard',
+    'copy_failed' => 'Could not copy the console output',
+    'download' => 'Download console output',
     'power_actions' => [
         'start' => 'Start',
         'stop' => 'Stop',
@@ -18,6 +22,7 @@ return [
         'cpu' => 'CPU',
         'memory' => 'Memory',
         'network' => 'Network',
+        'disk_io' => 'Disk I/O',
         'disk' => 'Disk',
         'name' => 'Name',
         'status' => 'Status',

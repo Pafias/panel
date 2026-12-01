@@ -19,6 +19,7 @@ class DatabaseActivityLogTest extends ClientApiIntegrationTestCase
         // only that call and keep every other DB method real.
         $connection = \Mockery::mock(Connection::class);
         $connection->allows('statement')->andReturnTrue();
+        $connection->allows('select')->andReturns([]);
 
         $manager = \Mockery::mock(DB::getFacadeRoot());
         $manager->allows('build')->andReturns($connection);
@@ -49,6 +50,7 @@ class DatabaseActivityLogTest extends ClientApiIntegrationTestCase
 
         $this->assertDatabaseMissing('databases', ['id' => $database->id]);
         $this->assertSame(1, ActivityLog::query()->where('event', 'server:database.delete')->count());
-        $this->assertSame(2, ActivityLog::query()->count());
+        // Fixture setup is audited too (audit:*); only the user-facing rows matter here.
+        $this->assertSame(2, ActivityLog::visibleEvents()->count());
     }
 }
