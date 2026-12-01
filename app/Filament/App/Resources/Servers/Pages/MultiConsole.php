@@ -87,7 +87,7 @@ class MultiConsole extends Page
 
         /** @var Collection<int, Server> $servers */
         $servers = $user->accessibleServers()
-            ->with('node')
+            ->with(['node', 'subusers', 'transfer'])
             ->orderBy('servers.name')
             ->get();
 
